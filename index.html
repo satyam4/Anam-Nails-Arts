@@ -7,11 +7,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #1e0e14;
+      --bg-deep: #18090f;
       --bg-rose: #3b1925;
       --rose-gold: #f3c1ab;
-      --rose-light: #ffe0d2;
-      --card-glass: rgba(46, 20, 29, 0.85);
+      --rose-light: #ffe3d6;
+      --card-glass: rgba(46, 20, 29, 0.84);
       --text-white: #fff8f9;
       --text-soft: #f0d5de;
     }
@@ -20,7 +20,7 @@
 
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background: linear-gradient(135deg, #1b0b11 0%, #3d1926 50%, #240f17 100%);
+      background: linear-gradient(135deg, #16070d 0%, #3d1826 48%, #220c14 100%);
       background-attachment: fixed;
       color: var(--text-white);
       overflow-x: hidden;
@@ -28,23 +28,25 @@
 
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
 
+    /* Floating Ambient Rose-Gold Orbs */
     .rose-orb {
       position: fixed;
-      width: 520px; height: 520px;
+      width: 540px; height: 540px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(243, 193, 171, 0.25) 0%, rgba(30, 14, 20, 0) 70%);
+      background: radial-gradient(circle, rgba(243, 193, 171, 0.26) 0%, rgba(24, 9, 15, 0) 70%);
       pointer-events: none;
       z-index: 0;
       animation: floatOrb 9s ease-in-out infinite alternate;
     }
-    .o1 { top: -140px; left: -120px; }
-    .o2 { bottom: -140px; right: -120px; animation-delay: 4.5s; }
+    .o1 { top: -150px; left: -130px; }
+    .o2 { bottom: -150px; right: -130px; animation-delay: 4.5s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(65px, 45px) scale(1.25); }
+      100% { transform: translate(75px, 50px) scale(1.28); }
     }
 
+    /* Header & Rotating Conic Logo */
     header {
       position: fixed;
       top: 0; width: 100%;
@@ -52,8 +54,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(27, 11, 17, 0.92);
-      backdrop-filter: blur(14px);
+      background: rgba(22, 7, 13, 0.88);
+      backdrop-filter: blur(16px);
       border-bottom: 1px solid rgba(243, 193, 171, 0.28);
       z-index: 1000;
     }
@@ -71,7 +73,7 @@
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
       background: radial-gradient(circle, #4f2131, #210d14);
-      box-shadow: 0 0 22px rgba(243, 193, 171, 0.45);
+      box-shadow: 0 0 22px rgba(243, 193, 171, 0.48);
     }
 
     .logo-ring::before {
@@ -96,7 +98,7 @@
       font-size: 25px;
       font-weight: 700;
       letter-spacing: 0.8px;
-      background: linear-gradient(90deg, #ffe0d2, #f3c1ab, #ffffff, #f3c1ab);
+      background: linear-gradient(90deg, #ffe3d6, #f3c1ab, #ffffff, #f3c1ab);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -111,9 +113,19 @@
       margin-left: 24px;
       font-size: 14px;
       font-weight: 500;
+      position: relative;
       transition: color 0.3s;
     }
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0; bottom: -4px;
+      width: 0; height: 2px;
+      background: var(--rose-gold);
+      transition: width 0.3s ease;
+    }
     nav a:hover { color: var(--rose-gold); }
+    nav a:hover::after { width: 100%; }
 
     .btn-rose {
       background: linear-gradient(135deg, #f6cbb7, #d99182);
@@ -130,10 +142,11 @@
       transition: transform 0.3s, box-shadow 0.3s;
     }
     .btn-rose:hover {
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 12px 30px rgba(243, 193, 171, 0.48);
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(243, 193, 171, 0.52);
     }
 
+    /* Hero Section with Typewriter + Shimmer Text */
     .hero {
       min-height: 100vh;
       padding: 130px 6% 70px;
@@ -148,4 +161,452 @@
     .tagline-pill {
       display: inline-block;
       padding: 7px 18px;
-      border-radius:
+      border-radius: 25px;
+      background: rgba(243, 193, 171, 0.16);
+      border: 1px solid rgba(243, 193, 171, 0.45);
+      color: var(--rose-light);
+      font-size: 13px;
+      margin-bottom: 18px;
+      animation: pulsePill 2.5s infinite ease-in-out;
+    }
+
+    @keyframes pulsePill {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(243, 193, 171, 0.3); }
+      50% { box-shadow: 0 0 18px 4px rgba(243, 193, 171, 0.2); }
+    }
+
+    .hero h1 {
+      font-size: clamp(44px, 5.2vw, 72px);
+      line-height: 1.08;
+      margin-bottom: 16px;
+    }
+
+    .typewriter-wrap {
+      display: inline-block;
+      font-style: italic;
+      background: linear-gradient(90deg, #ffe3d6, #ffffff, #e89e8c, #ffe3d6);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 2.8s linear infinite;
+      border-right: 3px solid var(--rose-light);
+      padding-right: 6px;
+    }
+
+    .hero p {
+      color: var(--text-soft);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 530px;
+      margin-bottom: 28px;
+    }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-outline {
+      padding: 11px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--rose-gold);
+      color: var(--rose-light);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .btn-outline:hover { background: rgba(243, 193, 171, 0.18); transform: translateY(-2px); }
+
+    /* Hero Image Floating & Glass Shine */
+    .hero-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 2px solid rgba(243, 193, 171, 0.55);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 30px rgba(243, 193, 171, 0.2);
+      animation: floatHero 4.5s ease-in-out infinite alternate;
+      background: #2c131c;
+    }
+    @keyframes floatHero {
+      0% { transform: translateY(0px) rotate(0deg); }
+      100% { transform: translateY(-16px) rotate(1deg); }
+    }
+    .hero-card img {
+      width: 100%; height: 490px;
+      object-fit: cover; display: block;
+      animation: kenBurns 12s ease-in-out infinite alternate;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+
+    /* Animated Marquee Trust Strip */
+    .marquee-wrap {
+      background: linear-gradient(90deg, #4b1d2c, #732b43, #4b1d2c);
+      border-top: 1px solid rgba(243,193,171,0.38);
+      border-bottom: 1px solid rgba(243,193,171,0.38);
+      padding: 16px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      position: relative;
+      z-index: 1;
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: scrollMarquee 22s linear infinite;
+      color: var(--rose-light);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    .marquee-track span { margin: 0 32px; }
+    @keyframes scrollMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    section { padding: 85px 6%; position: relative; z-index: 1; }
+    .sec-head { text-align: center; margin-bottom: 48px; }
+    .sec-head h2 {
+      font-size: 48px;
+      background: linear-gradient(90deg, #ffffff, #f3c1ab, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4s linear infinite;
+    }
+    .sec-head p { color: var(--text-soft); margin-top: 8px; }
+
+    /* Rate List Cards */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .rate-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 193, 171, 0.3);
+      border-radius: 24px;
+      padding: 28px;
+      transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
+    }
+    .rate-card:hover {
+      transform: translateY(-7px);
+      border-color: var(--rose-light);
+      box-shadow: 0 18px 40px rgba(243, 193, 171, 0.2);
+    }
+    .rate-card h3 {
+      font-size: 26px;
+      color: var(--rose-gold);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(243, 193, 171, 0.22);
+    }
+    .rate-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px dashed rgba(243, 193, 171, 0.18);
+      font-size: 14px;
+      gap: 10px;
+      transition: transform 0.25s;
+    }
+    .rate-item:hover { transform: translateX(6px); color: var(--rose-light); }
+    .rate-item:last-child { border-bottom: none; }
+    .rate-price {
+      font-weight: 700;
+      color: var(--rose-light);
+      background: rgba(142, 36, 67, 0.6);
+      border: 1px solid rgba(243, 193, 171, 0.38);
+      padding: 4px 13px;
+      border-radius: 14px;
+      white-space: nowrap;
+    }
+
+    /* Trending 3D Tilt + Shine Image Cards (All 17 Images) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 26px;
+      perspective: 1000px;
+    }
+
+    .art-card {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      height: 390px;
+      border: 1.5px solid rgba(243, 193, 171, 0.35);
+      cursor: pointer;
+      background: #2c131c;
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+      transition: opacity 0.7s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+      transform-style: preserve-3d;
+    }
+
+    .art-card.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Glass Shine Sweep on Image Hover */
+    .art-card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: -120%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 227, 214, 0.32), transparent);
+      transform: skewX(-25deg);
+      transition: left 0.75s ease;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .art-card:hover::after {
+      left: 160%;
+    }
+
+    .art-card:hover {
+      border-color: var(--rose-light);
+      box-shadow: 0 22px 48px rgba(243, 193, 171, 0.28);
+    }
+
+    .art-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .art-card:hover img { transform: scale(1.1); }
+
+    .price-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: linear-gradient(135deg, #f6cbb7, #d99182);
+      color: #210c13;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      z-index: 4;
+      transition: transform 0.3s ease;
+    }
+    .art-card:hover .price-badge { transform: scale(1.08); }
+
+    .art-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(22,7,13,0.96) 12%, transparent 62%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      z-index: 2;
+      transition: padding-bottom 0.35s ease;
+    }
+    .art-card:hover .art-overlay { padding-bottom: 28px; }
+
+    .art-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--rose-gold);
+      margin-bottom: 4px;
+    }
+    .art-overlay h3 { font-size: 24px; margin-bottom: 4px; }
+    .art-sub { font-size: 13px; color: var(--text-soft); }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 6, 10, 0.92);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal.open { display: flex; animation: fadeInModal 0.3s ease; }
+    @keyframes fadeInModal {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-content {
+      max-width: 460px;
+      width: 100%;
+      background: #2b141c;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--rose-gold);
+      text-align: center;
+      padding-bottom: 24px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.7);
+    }
+    .modal-content img { width: 100%; height: 390px; object-fit: cover; }
+    .modal-content h3 { font-size: 28px; margin: 14px 0 6px; color: var(--rose-light); }
+    .modal-content p { color: var(--rose-gold); font-weight: 700; margin-bottom: 14px; }
+
+    /* Booking Box */
+    .booking-box {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 193, 171, 0.35);
+      border-radius: 26px;
+      padding: 45px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .booking-form input, .booking-form select {
+      width: 100%;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(243, 193, 171, 0.35);
+      background: rgba(22, 9, 14, 0.88);
+      color: #fff;
+      font-family: inherit;
+    }
+
+    footer {
+      text-align: center;
+      padding: 32px 6%;
+      border-top: 1px solid rgba(243, 193, 171, 0.22);
+      color: var(--text-soft);
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .hero, .booking-box { grid-template-columns: 1fr; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="rose-orb o1"></div>
+  <div class="rose-orb o2"></div>
+
+  <header>
+    <a href="#" class="logo-wrap">
+      <div class="logo-ring"><span class="logo-letter">A</span></div>
+      <span class="logo-title serif">Anam Nail Art & Salon</span>
+    </a>
+    <nav>
+      <a href="#rates">Rate List</a>
+      <a href="#gallery">17 Designs & Rates</a>
+      <a href="#book">Book Appointment</a>
+    </nav>
+    <a href="tel:+919540709560" class="btn-rose">📞 9540709560</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="tagline-pill">👑 Elegance at Your Fingertips • East Delhi</div>
+      <h1>Trending <span id="typewriterText" class="typewriter-wrap">Acrylic Extensions</span> & Luxury Nail Art</h1>
+      <p>Beautiful Nails, Confident You! Visit Anam Nail Art & Salon in Gandhi Nagar, Delhi for hygienic, trendy & custom bridal nail artistry.</p>
+      <div class="hero-btns">
+        <a href="#rates" class="btn-rose">Full Rate List</a>
+        <a href="#gallery" class="btn-outline">Explore All 17 Designs</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="1.jpeg" onerror="tryNextExt(this, 1)" alt="Anam Nail Art Signature Work">
+    </div>
+  </section>
+
+  <!-- Trending Scrolling Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span>💎 PREMIUM QUALITY</span>
+      <span>👑 HYGIENIC TOOLS</span>
+      <span>❤️ TRENDY DESIGNS</span>
+      <span>📅 APPOINTMENT PREFERRED</span>
+      <span>✨ BRIDAL SPECIAL PACKAGES</span>
+      <span>💎 PREMIUM QUALITY</span>
+      <span>👑 HYGIENIC TOOLS</span>
+      <span>❤️ TRENDY DESIGNS</span>
+      <span>📅 APPOINTMENT PREFERRED</span>
+      <span>✨ BRIDAL SPECIAL PACKAGES</span>
+    </div>
+  </div>
+
+  <!-- Rate List -->
+  <section id="rates">
+    <div class="sec-head">
+      <h2>Nail Art & Salon Rate List</h2>
+      <p>Beautiful Nails, Confident You! • Transparent Studio Pricing</p>
+    </div>
+
+    <div class="rate-grid">
+      <div class="rate-card">
+        <h3>Care & Extensions</h3>
+        <div class="rate-item"><span>Nail Cut & Shape</span><span class="rate-price">₹150</span></div>
+        <div class="rate-item"><span>Nail Buff & Shine</span><span class="rate-price">₹200</span></div>
+        <div class="rate-item"><span>Nail Extension Removal</span><span class="rate-price">₹299</span></div>
+        <div class="rate-item"><span>Nail Polish (Regular)</span><span class="rate-price">₹300</span></div>
+        <div class="rate-item"><span>Acrylic Extensions Nails</span><span class="rate-price">₹999</span></div>
+      </div>
+
+      <div class="rate-card">
+        <h3>Trending Nail Arts</h3>
+        <div class="rate-item"><span>Glitter Nail Art</span><span class="rate-price">₹499</span></div>
+        <div class="rate-item"><span>Nail Art with French</span><span class="rate-price">₹599</span></div>
+        <div class="rate-item"><span>Hand Painting Nail Art</span><span class="rate-price">₹599</span></div>
+        <div class="rate-item"><span>3D Nail Art</span><span class="rate-price">₹699</span></div>
+        <div class="rate-item"><span>Stone Swarovski Work Nail Art</span><span class="rate-price">₹699</span></div>
+      </div>
+
+      <div class="rate-card">
+        <h3>Chrome, Gel & Bridal</h3>
+        <div class="rate-item"><span>Chrome Nails Arts</span><span class="rate-price">₹699</span></div>
+        <div class="rate-item"><span>Cat Eye Nails Arts</span><span class="rate-price">₹699</span></div>
+        <div class="rate-item"><span>Gel Polish (Hand + Feet) Nail Art</span><span class="rate-price">₹999</span></div>
+        <div class="rate-item"><span>Nails Extensions Gel Polish</span><span class="rate-price">₹1,699</span></div>
+        <div class="rate-item"><span>Bridal Nails Package (Extension + Art + Gel)</span><span class="rate-price">₹2,499</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- All 17 Animated Image Cards -->
+  <section id="gallery">
+    <div class="sec-head">
+      <h2>Our 17 Studio Designs & Rates</h2>
+      <p>Move cursor or tap any design for 3D shine & instant WhatsApp booking</p>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="artModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="Preview">
+      <h3 id="modalTitle" class="serif"></h3>
+      <p id="modalPrice"></p>
+      <a href="#book" class="btn-rose" onclick="document.getElementById('artModal').classList.remove('open')">Book This Design</a>
+    </div>
+  </div>
+
+  <!-- Booking -->
+  <section id="book">
+    <div class="booking-box">
+      <div>
+        <h2 style="font-size: 38px; margin-bottom: 12px; color: var(--rose-light);">Book Your Appointment</h2>
+        <p style="color: var(--text-soft); line-height: 1.75; margin-bottom: 18px;">
+          📞 <strong>Call / WhatsApp:</strong> <a href="tel:+919540709560" style="color: var(--rose-gold); text-decoration: none;">+91 95407 09560</a><br>
+          📍 <strong>Address:</strong> T4 House, Azad Nagar Metro Rd, Near Mother Dairy, Kailash Nagar, Gandhi Nagar, Seelampur, East Delhi<br>
+          ⏰ <strong>Timings:</strong> 11:00 AM – 8:30 PM (All Days)
+        </p>
+        <p style="color: var(--rose-gold); font-size: 14px;">Select your service and send your booking directly on WhatsApp!</p>
+      </div>
+      <form class="booking-form" onsubmit="sendWhatsApp(event)">
+        <input type="text" id="custName" placeholder="Your Name" required>
+        <select id="serviceSelect">
+          <option value="Bridal Nails Package (₹2,499)">Bridal Nails Package — ₹2,499</option>
+          <option value="Nails Extensions Gel Polish (₹1,699)">Nails Extensions Gel Polish — ₹1,699</option>
+          <option value="Acrylic
