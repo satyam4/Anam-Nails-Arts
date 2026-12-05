@@ -28,7 +28,6 @@
 
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Floating Rose-Gold Glow Orbs */
     .rose-orb {
       position: fixed;
       width: 520px; height: 520px;
@@ -46,7 +45,6 @@
       100% { transform: translate(75px, 50px) scale(1.28); }
     }
 
-    /* Header & Rotating Conic Logo */
     header {
       position: fixed;
       top: 0; width: 100%;
@@ -202,7 +200,7 @@
     }
     .btn-outline:hover { background: rgba(243, 193, 171, 0.18); }
 
-    /* Auto-Changing 5-Second Hero Slideshow Card */
+    /* Hero Auto-Changing Slideshow (Every 5 Seconds) */
     .hero-card {
       position: relative;
       border-radius: 28px;
@@ -220,7 +218,7 @@
     .hero-card img {
       width: 100%; height: 100%;
       object-fit: cover; display: block;
-      transition: opacity 0.65s ease, transform 5s ease;
+      transition: opacity 0.6s ease, transform 5s ease;
     }
     .hero-card img.fade-out {
       opacity: 0.15;
@@ -234,8 +232,8 @@
     .hero-caption {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 20px 22px 16px;
-      background: linear-gradient(to top, rgba(22,7,13,0.94) 15%, transparent 100%);
+      padding: 22px 22px 18px;
+      background: linear-gradient(to top, rgba(22,7,13,0.96) 18%, transparent 100%);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -243,7 +241,7 @@
     }
     .hero-caption-title {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
+      font-size: 23px;
       font-weight: 700;
       color: var(--rose-light);
     }
@@ -251,8 +249,8 @@
       background: linear-gradient(135deg, #f6cbb7, #d99182);
       color: #210c13;
       font-weight: 800;
-      font-size: 13px;
-      padding: 5px 13px;
+      font-size: 14px;
+      padding: 6px 14px;
       border-radius: 20px;
     }
 
@@ -339,7 +337,7 @@
       white-space: nowrap;
     }
 
-    /* Animated Image Cards */
+    /* Gallery Cards (16 Designs with Rates) */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -408,7 +406,7 @@
     .art-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(22,7,13,0.96) 12%, transparent 62%);
+      background: linear-gradient(to top, rgba(22,7,13,0.96) 14%, transparent 62%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -423,7 +421,7 @@
       margin-bottom: 4px;
     }
     .art-overlay h3 { font-size: 24px; margin-bottom: 4px; }
-    .art-sub { font-size: 13px; color: var(--text-soft); }
+    .art-sub { font-size: 13.5px; color: var(--rose-light); font-weight: 600; }
 
     /* Modal */
     .modal {
@@ -501,7 +499,7 @@
     </a>
     <nav>
       <a href="#rates">Rate List</a>
-      <a href="#gallery">17 Designs & Rates</a>
+      <a href="#gallery">Designs & Rates</a>
       <a href="#book">Book Appointment</a>
     </nav>
     <a href="tel:+919540709560" class="btn-rose">📞 9540709560</a>
@@ -514,13 +512,13 @@
       <p>Beautiful Nails, Confident You! Visit Anam Nail Art & Salon in Gandhi Nagar, Delhi for hygienic, trendy & custom bridal nail artistry.</p>
       <div class="hero-btns">
         <a href="#rates" class="btn-rose">Full Rate List</a>
-        <a href="#gallery" class="btn-outline">Explore All 17 Designs</a>
+        <a href="#gallery" class="btn-outline">Explore Designs & Rates</a>
       </div>
     </div>
 
     <!-- Auto-changing Hero Slideshow (Every 5 Seconds) -->
     <div class="hero-card">
-      <img id="heroSlideImg" src="anam1.jpeg" class="zoom-in" onerror="smartImgFallback(this, 1)" alt="Anam Nail Art Signature Work">
+      <img id="heroSlideImg" src="1.jpeg" class="zoom-in" onerror="smartImgFallback(this, 1)" alt="Anam Nail Art Signature Work">
       <div class="hero-caption">
         <span id="heroSlideTitle" class="hero-caption-title">Bridal Nails Package</span>
         <span id="heroSlidePrice" class="hero-caption-price">₹2,499</span>
@@ -581,8 +579,8 @@
 
   <section id="gallery">
     <div class="sec-head">
-      <h2>Our 17 Studio Designs & Rates</h2>
-      <p>Click any photo to preview & book on WhatsApp</p>
+      <h2>Our Studio Designs & Rates</h2>
+      <p>Every design shown with its exact price • Tap any photo to preview & book</p>
     </div>
 
     <div class="gallery-grid" id="galleryGrid"></div>
@@ -606,10 +604,160 @@
           📍 <strong>Address:</strong> T4 House, Azad Nagar Metro Rd, Near Mother Dairy, Kailash Nagar, Gandhi Nagar, Seelampur, East Delhi<br>
           ⏰ <strong>Timings:</strong> 11:00 AM – 8:30 PM (All Days)
         </p>
+        <p style="color: var(--rose-gold); font-size: 14px;">Select your service and send your booking directly on WhatsApp!
+          </p>
         <p style="color: var(--rose-gold); font-size: 14px;">Select your service and send your booking directly on WhatsApp!</p>
       </div>
       <form class="booking-form" onsubmit="sendWhatsApp(event)">
         <input type="text" id="custName" placeholder="Your Name" required>
         <select id="serviceSelect">
           <option value="Bridal Nails Package (₹2,499)">Bridal Nails Package — ₹2,499</option>
-          <
+          <option value="Nails Extensions Gel Polish (₹1,699)">Nails Extensions Gel Polish — ₹1,699</option>
+          <option value="Acrylic Extensions Nails (₹999)">Acrylic Extensions Nails — ₹999</option>
+          <option value="Gel Polish Hand + Feet Nail Art (₹999)">Gel Polish (Hand + Feet) Nail Art — ₹999</option>
+          <option value="Chrome Nails Arts (₹699)">Chrome Nails Arts — ₹699</option>
+          <option value="Cat Eye Nails Arts (₹699)">Cat Eye Nails Arts — ₹699</option>
+          <option value="3D Nail Art (₹699)">3D Nail Art — ₹699</option>
+          <option value="Stone Swarovski Work Nail Art (₹699)">Stone Swarovski Work Nail Art — ₹699</option>
+          <option value="Nail Art with French (₹599)">Nail Art with French — ₹599</option>
+          <option value="Hand Painting Nail Art (₹599)">Hand Painting Nail Art — ₹599</option>
+          <option value="Glitter Nail Art (₹499)">Glitter Nail Art — ₹499</option>
+          <option value="Nail Polish Regular (₹300)">Nail Polish (Regular) — ₹300</option>
+          <option value="Nail Extension Removal (₹299)">Nail Extension Removal — ₹299</option>
+          <option value="Nail Buff & Shine (₹200)">Nail Buff & Shine — ₹200</option>
+          <option value="Nail Cut & Shape (₹150)">Nail Cut & Shape — ₹150</option>
+        </select>
+        <input type="date" id="bookDate" required>
+        <button type="submit" class="btn-rose" style="width: 100%;">Confirm Booking on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Anam Nail Art & Salon • Elegance at Your Fingertips • Gandhi Nagar, East Delhi
+  </footer>
+
+  <script>
+    // Changing Text Loop
+    const phrases = ["Acrylic Extensions", "Bridal Nail Art", "Cat-Eye & Chrome", "French & Bow Art", "3D Stone Designs"];
+    let pIdx = 0;
+    const twEl = document.getElementById("typewriterText");
+    setInterval(() => {
+      pIdx = (pIdx + 1) % phrases.length;
+      twEl.textContent = phrases[pIdx];
+    }, 2200);
+
+    // Smart Fallback: checks 1.jpeg -> 1.jpg -> 1.png -> anam1.jpeg -> anam1.jpg
+    function smartImgFallback(img, num) {
+      const step = parseInt(img.dataset.step || "0", 10);
+      const candidates = [
+        `${num}.jpg`,
+        `${num}.png`,
+        `anam${num}.jpeg`,
+        `anam${num}.jpg`,
+        `anam${num}.png`,
+        `Anam${num}.jpeg`,
+        `Anam${num}.jpg`
+      ];
+      if (step < candidates.length) {
+        img.dataset.step = step + 1;
+        img.src = candidates[step];
+      }
+    }
+
+    // 16 Designs (Image 17 Removed) with Exact Rates
+    const designs16 = [
+      { title: "Bridal Nails Package", tag: "Extension + Art + Gel", price: "₹2,499" },
+      { title: "Nail Art with French", tag: "Custom Bow & Gold Tips", price: "₹599" },
+      { title: "Cat Eye Nails Arts", tag: "Magnetic 3D Finish", price: "₹699" },
+      { title: "Acrylic Extensions Nails", tag: "Custom Shape & Art", price: "₹999" },
+      { title: "Glitter Nail Art", tag: "Rose Gold Shimmer", price: "₹499" },
+      { title: "Nails Extensions Gel Polish", tag: "Long-Lasting Gloss", price: "₹1,699" },
+      { title: "Hand Painting Nail Art", tag: "Intricate Artist Work", price: "₹599" },
+      { title: "Chrome Nails Arts", tag: "Mirror & Pearl Shine", price: "₹699" },
+      { title: "3D Nail Art", tag: "Sculpted Floral & Bow", price: "₹699" },
+      { title: "Stone Swarovski Nail Art", tag: "Crystal Bridal Glam", price: "₹699" },
+      { title: "Gel Polish (Hand + Feet)", tag: "Full Combo Finish", price: "₹999" },
+      { title: "Bridal Luxury Red & Gold", tag: "Wedding Special", price: "₹2,499" },
+      { title: "Velvet Cat-Eye Shimmer", tag: "Trending Glass Nails", price: "₹699" },
+      { title: "Micro French & Glitter", tag: "Elegant Party Look", price: "₹599" },
+      { title: "Soft Gel Extensions", tag: "Lightweight Natural Fit", price: "₹1,699" },
+      { title: "Pearl Chrome Glaze", tag: "Viral Donut Finish", price: "₹699" }
+    ];
+
+    // Hero Auto-Slideshow Every 5 Seconds
+    let heroIdx = 0;
+    const heroImgEl = document.getElementById("heroSlideImg");
+    const heroTitleEl = document.getElementById("heroSlideTitle");
+    const heroPriceEl = document.getElementById("heroSlidePrice");
+
+    setInterval(() => {
+      heroIdx = (heroIdx + 1) % designs16.length;
+      const nextNum = heroIdx + 1;
+      const item = designs16[heroIdx];
+
+      heroImgEl.classList.remove("zoom-in");
+      heroImgEl.classList.add("fade-out");
+
+      setTimeout(() => {
+        heroImgEl.dataset.step = "0";
+        heroImgEl.onerror = () => smartImgFallback(heroImgEl, nextNum);
+        heroImgEl.src = `${nextNum}.jpeg`;
+        heroTitleEl.textContent = item.title;
+        heroPriceEl.textContent = item.price;
+
+        heroImgEl.classList.remove("fade-out");
+        heroImgEl.classList.add("zoom-in");
+      }, 450);
+    }, 5000);
+
+    // Build 16 Gallery Cards
+    const grid = document.getElementById("galleryGrid");
+
+    designs16.forEach((item, index) => {
+      const imgNum = index + 1;
+      const card = document.createElement("div");
+      card.className = "art-card";
+
+      card.innerHTML = `
+        <span class="price-badge">${item.price}</span>
+        <img src="${imgNum}.jpeg" onerror="smartImgFallback(this, ${imgNum})" alt="${item.title}">
+        <div class="art-overlay">
+          <span class="art-tag">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <span class="art-sub">Rate: ${item.price} • Tap to Preview</span>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        const currentSrc = card.querySelector("img").src;
+        openModal(currentSrc, item.title, item.price);
+      });
+
+      grid.appendChild(card);
+    });
+
+    function openModal(src, title, price) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('modalTitle').innerText = title;
+      document.getElementById('modalPrice').innerText = "Studio Rate: " + price;
+      document.getElementById('artModal').classList.add('open');
+    }
+    function closeModal(e) {
+      if (e.target.id === 'artModal') {
+        document.getElementById('artModal').classList.remove('open');
+      }
+    }
+
+    function sendWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const service = document.getElementById('serviceSelect').value;
+      const date = document.getElementById('bookDate').value;
+      const phone = "919540709560";
+      const msg = `Hello Anam Nail Art & Salon! I want to book an appointment.%0A*Name:* ${name}%0A*Service:* ${service}%0A*Date:* ${date}`;
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+  </script>
+</body>
+</html>
