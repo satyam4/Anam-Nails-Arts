@@ -11,8 +11,7 @@
       --bg-rose: #3b1925;
       --rose-gold: #f3c1ab;
       --rose-light: #ffe0d2;
-      --crimson-accent: #8e2443;
-      --card-glass: rgba(46, 20, 29, 0.78);
+      --card-glass: rgba(46, 20, 29, 0.82);
       --text-white: #fff8f9;
       --text-soft: #f0d5de;
     }
@@ -29,7 +28,6 @@
 
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Animated Rose Gold Glow Orbs */
     .rose-orb {
       position: fixed;
       width: 520px; height: 520px;
@@ -47,7 +45,6 @@
       100% { transform: translate(65px, 45px) scale(1.25); }
     }
 
-    /* Header & Animated Logo */
     header {
       position: fixed;
       top: 0; width: 100%;
@@ -55,7 +52,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(27, 11, 17, 0.88);
+      background: rgba(27, 11, 17, 0.9);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(243, 193, 171, 0.28);
       z-index: 1000;
@@ -87,9 +84,7 @@
       z-index: -1;
     }
 
-    @keyframes spinBorder {
-      100% { transform: rotate(360deg); }
-    }
+    @keyframes spinBorder { 100% { transform: rotate(360deg); } }
 
     .logo-letter {
       font-family: 'Cormorant Garamond', serif;
@@ -108,9 +103,7 @@
       animation: shimmerText 3s linear infinite;
     }
 
-    @keyframes shimmerText {
-      to { background-position: 200% center; }
-    }
+    @keyframes shimmerText { to { background-position: 200% center; } }
 
     nav a {
       color: var(--text-white);
@@ -141,7 +134,6 @@
       box-shadow: 0 12px 30px rgba(243, 193, 171, 0.48);
     }
 
-    /* Hero Section */
     .hero {
       min-height: 100vh;
       padding: 130px 6% 70px;
@@ -223,7 +215,6 @@
       object-fit: cover; display: block;
     }
 
-    /* Trust Strip */
     .trust-strip {
       background: linear-gradient(90deg, #4b1d2c, #6e2940, #4b1d2c);
       border-top: 1px solid rgba(243,193,171,0.35);
@@ -254,7 +245,6 @@
     }
     .sec-head p { color: var(--text-soft); margin-top: 8px; }
 
-    /* Complete Rate List */
     .rate-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -300,7 +290,6 @@
       white-space: nowrap;
     }
 
-    /* Gallery with Price Badges */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
@@ -314,6 +303,7 @@
       border: 1.5px solid rgba(243, 193, 171, 0.35);
       cursor: pointer;
       transition: transform 0.35s, box-shadow 0.35s;
+      background: #2c131c;
     }
     .art-card:hover {
       transform: translateY(-6px);
@@ -358,7 +348,6 @@
     .art-overlay h3 { font-size: 24px; margin-bottom: 4px; }
     .art-sub { font-size: 13px; color: var(--text-soft); }
 
-    /* Lightbox Modal */
     .modal {
       display: none;
       position: fixed;
@@ -384,7 +373,6 @@
     .modal-content h3 { font-size: 28px; margin: 14px 0 6px; color: var(--rose-light); }
     .modal-content p { color: var(--rose-gold); font-weight: 700; margin-bottom: 14px; }
 
-    /* Booking Box */
     .booking-box {
       background: var(--card-glass);
       backdrop-filter: blur(14px);
@@ -407,17 +395,6 @@
       font-family: inherit;
     }
 
-    /* Scroll Reveal */
-    .reveal {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: all 0.8s ease;
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
     footer {
       text-align: center;
       padding: 32px 6%;
@@ -437,7 +414,6 @@
   <div class="rose-orb o1"></div>
   <div class="rose-orb o2"></div>
 
-  <!-- Header -->
   <header>
     <a href="#" class="logo-wrap">
       <div class="logo-ring"><span class="logo-letter">A</span></div>
@@ -451,7 +427,6 @@
     <a href="tel:+919540709560" class="btn-rose">📞 9540709560</a>
   </header>
 
-  <!-- Hero Section -->
   <section class="hero">
     <div>
       <div class="tagline-pill">👑 Elegance at Your Fingertips • East Delhi</div>
@@ -463,11 +438,10 @@
       </div>
     </div>
     <div class="hero-card">
-      <img id="heroImg" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" alt="Anam Nail Art Signature Work">
+      <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.34%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80'" alt="Anam Nail Art Signature Work">
     </div>
   </section>
 
-  <!-- Trust Strip -->
   <div class="trust-strip">
     <span>💎 PREMIUM QUALITY</span>
     <span>👑 HYGIENIC TOOLS</span>
@@ -475,8 +449,7 @@
     <span>📅 APPOINTMENT PREFERRED</span>
   </div>
 
-  <!-- Complete Rate List -->
-  <section id="rates" class="reveal">
+  <section id="rates">
     <div class="sec-head">
       <h2>Nail Art & Salon Rate List</h2>
       <p>Beautiful Nails, Confident You! • Transparent Studio Pricing</p>
@@ -512,85 +485,82 @@
     </div>
   </section>
 
-  <!-- Gallery with Price on Every Image -->
-  <section id="gallery" class="reveal">
+  <section id="gallery">
     <div class="sec-head">
       <h2>Designs & Rates Gallery</h2>
       <p>Click any photo to zoom & book the exact design on WhatsApp</p>
     </div>
 
     <div class="gallery-grid" id="dynamicGallery">
-      <!-- Auto-loaded from your uploaded GitHub images -->
-    </div>
-  </section>
-
-  <!-- Image Preview Modal -->
-  <div class="modal" id="artModal" onclick="closeModal(event)">
-    <div class="modal-content">
-      <img id="modalImg" src="" alt="Preview">
-      <h3 id="modalTitle" class="serif"></h3>
-      <p id="modalPrice"></p>
-      <a href="#book" class="btn-rose" onclick="document.getElementById('artModal').classList.remove('open')">Book This Design</a>
-    </div>
-  </div>
-
-  <!-- Booking & Location -->
-  <section id="book" class="reveal">
-    <div class="booking-box">
-      <div>
-        <h2 style="font-size: 38px; margin-bottom: 12px; color: var(--rose-light);">Book Your Appointment</h2>
-        <p style="color: var(--text-soft); line-height: 1.75; margin-bottom: 18px;">
-          📞 <strong>Call / WhatsApp:</strong> <a href="tel:+919540709560" style="color: var(--rose-gold); text-decoration: none;">+91 95407 09560</a><br>
-          📍 <strong>Address:</strong> T4 House, Azad Nagar Metro Rd, Near Mother Dairy, Kailash Nagar, Gandhi Nagar, Seelampur, East Delhi<br>
-          ⏰ <strong>Timings:</strong> 11:00 AM – 8:30 PM (All Days)
-        </p>
-        <p style="color: var(--rose-gold); font-size: 14px;">Select your service and send your booking directly on WhatsApp!</p>
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Bridal Nails Package', '₹2,499')">
+        <span class="price-badge">₹2,499</span>
+        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.34%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80'" alt="Bridal Nails Package">
+        <div class="art-overlay">
+          <span class="art-tag">Extension + Art + Gel</span>
+          <h3>Bridal Nails Package</h3>
+          <span class="art-sub">Starting at ₹2,499 • Tap to Preview</span>
+        </div>
       </div>
-      <form class="booking-form" onsubmit="sendWhatsApp(event)">
-        <input type="text" id="custName" placeholder="Your Name" required>
-        <select id="serviceSelect">
-          <option value="Bridal Nails Package (₹2,499)">Bridal Nails Package — ₹2,499</option>
-          <option value="Nails Extensions Gel Polish (₹1,699)">Nails Extensions Gel Polish — ₹1,699</option>
-          <option value="Acrylic Extensions Nails (₹999)">Acrylic Extensions Nails — ₹999</option>
-          <option value="Gel Polish Hand + Feet Nail Art (₹999)">Gel Polish (Hand + Feet) Nail Art — ₹999</option>
-          <option value="Chrome Nails Arts (₹699)">Chrome Nails Arts — ₹699</option>
-          <option value="Cat Eye Nails Arts (₹699)">Cat Eye Nails Arts — ₹699</option>
-          <option value="3D Nail Art (₹699)">3D Nail Art — ₹699</option>
-          <option value="Stone Swarovski Work Nail Art (₹699)">Stone Swarovski Work Nail Art — ₹699</option>
-          <option value="Nail Art with French (₹599)">Nail Art with French — ₹599</option>
-          <option value="Hand Painting Nail Art (₹599)">Hand Painting Nail Art — ₹599</option>
-          <option value="Glitter Nail Art (₹499)">Glitter Nail Art — ₹499</option>
-          <option value="Nail Polish Regular (₹300)">Nail Polish (Regular) — ₹300</option>
-          <option value="Nail Extension Removal (₹299)">Nail Extension Removal — ₹299</option>
-          <option value="Nail Buff & Shine (₹200)">Nail Buff & Shine — ₹200</option>
-          <option value="Nail Cut & Shape (₹150)">Nail Cut & Shape — ₹150</option>
-        </select>
-        <input type="date" id="bookDate" required>
-        <button type="submit" class="btn-rose" style="width: 100%;">Confirm Booking on WhatsApp</button>
-      </form>
-    </div>
-  </section>
 
-  <footer>
-    © 2026 Anam Nail Art & Salon • Elegance at Your Fingertips • Gandhi Nagar, East Delhi
-  </footer>
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Nail Art with French', '₹599')">
+        <span class="price-badge">₹599</span>
+        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.34%20PM%20(1).jpeg" onerror="this.src='https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=80'" alt="Nail Art with French">
+        <div class="art-overlay">
+          <span class="art-tag">Custom Bow & Gold Tips</span>
+          <h3>Nail Art with French</h3>
+          <span class="art-sub">Starting at ₹599 • Tap to Preview</span>
+        </div>
+      </div>
 
-  <script>
-    // Animated Hero Text
-    const words = ["Acrylic Extensions", "Bridal Nail Art", "Cat-Eye & Chrome", "French & Bow Art"];
-    let wordIndex = 0;
-    const textEl = document.getElementById("dynamicText");
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Cat Eye Nails Arts', '₹699')">
+        <span class="price-badge">₹699</span>
+        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.35%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80'" alt="Cat Eye Nails Arts">
+        <div class="art-overlay">
+          <span class="art-tag">Magnetic 3D Finish</span>
+          <h3>Cat Eye Nails Arts</h3>
+          <span class="art-sub">Starting at ₹699 • Tap to Preview</span>
+        </div>
+      </div>
 
-    setInterval(() => {
-      wordIndex = (wordIndex + 1) % words.length;
-      textEl.style.animation = "none";
-      void textEl.offsetWidth;
-      textEl.textContent = words[wordIndex];
-      textEl.style.animation = "shimmerText 3s linear infinite, wordPop 0.6s ease";
-    }, 2600);
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Acrylic Extensions Nails', '₹999')">
+        <span class="price-badge">₹999</span>
+        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.35%20PM%20(1).jpeg" onerror="this.src='https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80'" alt="Acrylic Extensions Nails">
+        <div class="art-overlay">
+          <span class="art-tag">Custom Shape & Art</span>
+          <h3>Acrylic Extensions Nails</h3>
+          <span class="art-sub">Starting at ₹999 • Tap to Preview</span>
+        </div>
+      </div>
 
-    // Scroll Reveal Animation
-    const reveals = document.querySelectorAll('.reveal');
-    window.addEventListener('scroll', () => {
-      reveals.forEach(el => {
-        if (el.getBoundingClientRe
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Glitter Nail Art', '₹499')">
+        <span class="price-badge">₹499</span>
+        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.35%20PM%20(2).jpeg" onerror="this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80'" alt="Glitter Nail Art">
+        <div class="art-overlay">
+          <span class="art-tag">Rose Gold Shimmer</span>
+          <h3>Glitter Nail Art</h3>
+          <span class="art-sub">Starting at ₹499 • Tap to Preview</span>
+        </div>
+      </div>
+
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Nails Extensions Gel Polish', '₹1,699')">
+        <span class="price-badge">₹1,699</span>
+        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.36%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80'" alt="Nails Extensions Gel Polish">
+        <div class="art-overlay">
+          <span class="art-tag">Long-Lasting Gloss</span>
+          <h3>Nails Extensions Gel Polish</h3>
+          <span class="art-sub">Starting at ₹1,699 • Tap to Preview</span>
+        </div>
+      </div>
+
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Hand Painting Nail Art', '₹599')">
+        <span class="price-badge">₹599</span>
+        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.36%20PM%20(1).jpeg" onerror="this.src='https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=80'" alt="Hand Painting Nail Art">
+        <div class="art-overlay">
+          <span class="art-tag">Intricate Artist Work</span>
+          <h3>Hand Painting Nail Art</h3>
+          <span class="art-sub">Starting at ₹599 • Tap to Preview</span>
+        </div>
+      </div>
+
+      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Chrome Nails Arts', '₹699')">
+        <span class="price-badge">₹699</span>
