@@ -11,7 +11,7 @@
       --bg-rose: #3b1925;
       --rose-gold: #f3c1ab;
       --rose-light: #ffe0d2;
-      --card-glass: rgba(46, 20, 29, 0.82);
+      --card-glass: rgba(46, 20, 29, 0.85);
       --text-white: #fff8f9;
       --text-soft: #f0d5de;
     }
@@ -52,7 +52,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(27, 11, 17, 0.9);
+      background: rgba(27, 11, 17, 0.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(243, 193, 171, 0.28);
       z-index: 1000;
@@ -205,6 +205,7 @@
       border: 2px solid rgba(243, 193, 171, 0.48);
       box-shadow: 0 25px 60px rgba(0,0,0,0.55);
       animation: floatHero 4.5s ease-in-out infinite alternate;
+      background: #2c131c;
     }
     @keyframes floatHero {
       0% { transform: translateY(0px); }
@@ -438,7 +439,7 @@
       </div>
     </div>
     <div class="hero-card">
-      <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.34%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80'" alt="Anam Nail Art Signature Work">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" alt="Anam Nail Art Signature Work">
     </div>
   </section>
 
@@ -491,76 +492,83 @@
       <p>Click any photo to zoom & book the exact design on WhatsApp</p>
     </div>
 
-    <div class="gallery-grid" id="dynamicGallery">
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Bridal Nails Package', '₹2,499')">
-        <span class="price-badge">₹2,499</span>
-        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.34%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80'" alt="Bridal Nails Package">
-        <div class="art-overlay">
-          <span class="art-tag">Extension + Art + Gel</span>
-          <h3>Bridal Nails Package</h3>
-          <span class="art-sub">Starting at ₹2,499 • Tap to Preview</span>
-        </div>
-      </div>
+    <div class="gallery-grid" id="dynamicGallery"></div>
+  </section>
 
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Nail Art with French', '₹599')">
-        <span class="price-badge">₹599</span>
-        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.34%20PM%20(1).jpeg" onerror="this.src='https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=80'" alt="Nail Art with French">
-        <div class="art-overlay">
-          <span class="art-tag">Custom Bow & Gold Tips</span>
-          <h3>Nail Art with French</h3>
-          <span class="art-sub">Starting at ₹599 • Tap to Preview</span>
-        </div>
-      </div>
+  <div class="modal" id="artModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <img id="modalImg" src="" alt="Preview">
+      <h3 id="modalTitle" class="serif"></h3>
+      <p id="modalPrice"></p>
+      <a href="#book" class="btn-rose" onclick="document.getElementById('artModal').classList.remove('open')">Book This Design</a>
+    </div>
+  </div>
 
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Cat Eye Nails Arts', '₹699')">
-        <span class="price-badge">₹699</span>
-        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.35%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80'" alt="Cat Eye Nails Arts">
-        <div class="art-overlay">
-          <span class="art-tag">Magnetic 3D Finish</span>
-          <h3>Cat Eye Nails Arts</h3>
-          <span class="art-sub">Starting at ₹699 • Tap to Preview</span>
-        </div>
+  <section id="book">
+    <div class="booking-box">
+      <div>
+        <h2 style="font-size: 38px; margin-bottom: 12px; color: var(--rose-light);">Book Your Appointment</h2>
+        <p style="color: var(--text-soft); line-height: 1.75; margin-bottom: 18px;">
+          📞 <strong>Call / WhatsApp:</strong> <a href="tel:+919540709560" style="color: var(--rose-gold); text-decoration: none;">+91 95407 09560</a><br>
+          📍 <strong>Address:</strong> T4 House, Azad Nagar Metro Rd, Near Mother Dairy, Kailash Nagar, Gandhi Nagar, Seelampur, East Delhi<br>
+          ⏰ <strong>Timings:</strong> 11:00 AM – 8:30 PM (All Days)
+        </p>
+        <p style="color: var(--rose-gold); font-size: 14px;">Select your service and send your booking directly on WhatsApp!</p>
       </div>
+      <form class="booking-form" onsubmit="sendWhatsApp(event)">
+        <input type="text" id="custName" placeholder="Your Name" required>
+        <select id="serviceSelect">
+          <option value="Bridal Nails Package (₹2,499)">Bridal Nails Package — ₹2,499</option>
+          <option value="Nails Extensions Gel Polish (₹1,699)">Nails Extensions Gel Polish — ₹1,699</option>
+          <option value="Acrylic Extensions Nails (₹999)">Acrylic Extensions Nails — ₹999</option>
+          <option value="Gel Polish Hand + Feet Nail Art (₹999)">Gel Polish (Hand + Feet) Nail Art — ₹999</option>
+          <option value="Chrome Nails Arts (₹699)">Chrome Nails Arts — ₹699</option>
+          <option value="Cat Eye Nails Arts (₹699)">Cat Eye Nails Arts — ₹699</option>
+          <option value="3D Nail Art (₹699)">3D Nail Art — ₹699</option>
+          <option value="Stone Swarovski Work Nail Art (₹699)">Stone Swarovski Work Nail Art — ₹699</option>
+          <option value="Nail Art with French (₹599)">Nail Art with French — ₹599</option>
+          <option value="Hand Painting Nail Art (₹599)">Hand Painting Nail Art — ₹599</option>
+          <option value="Glitter Nail Art (₹499)">Glitter Nail Art — ₹499</option>
+          <option value="Nail Polish Regular (₹300)">Nail Polish (Regular) — ₹300</option>
+          <option value="Nail Extension Removal (₹299)">Nail Extension Removal — ₹299</option>
+          <option value="Nail Buff & Shine (₹200)">Nail Buff & Shine — ₹200</option>
+          <option value="Nail Cut & Shape (₹150)">Nail Cut & Shape — ₹150</option>
+        </select>
+        <input type="date" id="bookDate" required>
+        <button type="submit" class="btn-rose" style="width: 100%;">Confirm Booking on WhatsApp</button>
+      </form>
+    </div>
+  </section>
 
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Acrylic Extensions Nails', '₹999')">
-        <span class="price-badge">₹999</span>
-        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.35%20PM%20(1).jpeg" onerror="this.src='https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80'" alt="Acrylic Extensions Nails">
-        <div class="art-overlay">
-          <span class="art-tag">Custom Shape & Art</span>
-          <h3>Acrylic Extensions Nails</h3>
-          <span class="art-sub">Starting at ₹999 • Tap to Preview</span>
-        </div>
-      </div>
+  <footer>
+    © 2026 Anam Nail Art & Salon • Elegance at Your Fingertips • Gandhi Nagar, East Delhi
+  </footer>
 
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Glitter Nail Art', '₹499')">
-        <span class="price-badge">₹499</span>
-        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.35%20PM%20(2).jpeg" onerror="this.src='https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=80'" alt="Glitter Nail Art">
-        <div class="art-overlay">
-          <span class="art-tag">Rose Gold Shimmer</span>
-          <h3>Glitter Nail Art</h3>
-          <span class="art-sub">Starting at ₹499 • Tap to Preview</span>
-        </div>
-      </div>
+  <script>
+    const words = ["Acrylic Extensions", "Bridal Nail Art", "Cat-Eye & Chrome", "French & Bow Art"];
+    let wordIndex = 0;
+    const textEl = document.getElementById("dynamicText");
 
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Nails Extensions Gel Polish', '₹1,699')">
-        <span class="price-badge">₹1,699</span>
-        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.36%20PM.jpeg" onerror="this.src='https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80'" alt="Nails Extensions Gel Polish">
-        <div class="art-overlay">
-          <span class="art-tag">Long-Lasting Gloss</span>
-          <h3>Nails Extensions Gel Polish</h3>
-          <span class="art-sub">Starting at ₹1,699 • Tap to Preview</span>
-        </div>
-      </div>
+    setInterval(() => {
+      wordIndex = (wordIndex + 1) % words.length;
+      textEl.style.animation = "none";
+      void textEl.offsetWidth;
+      textEl.textContent = words[wordIndex];
+      textEl.style.animation = "shimmerText 3s linear infinite, wordPop 0.6s ease";
+    }, 2600);
 
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Hand Painting Nail Art', '₹599')">
-        <span class="price-badge">₹599</span>
-        <img src="WhatsApp%20Image%202026-12-05%20at%2010.46.36%20PM%20(1).jpeg" onerror="this.src='https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=80'" alt="Hand Painting Nail Art">
-        <div class="art-overlay">
-          <span class="art-tag">Intricate Artist Work</span>
-          <h3>Hand Painting Nail Art</h3>
-          <span class="art-sub">Starting at ₹599 • Tap to Preview</span>
-        </div>
-      </div>
+    const designCatalog = [
+      { title: "Bridal Nails Package", tag: "Extension + Art + Gel", price: "₹2,499" },
+      { title: "Nail Art with French", tag: "Custom Bow & Gold Tips", price: "₹599" },
+      { title: "Cat Eye Nails Arts", tag: "Magnetic 3D Finish", price: "₹699" },
+      { title: "Acrylic Extensions Nails", tag: "Custom Shape & Art", price: "₹999" },
+      { title: "Glitter Nail Art", tag: "Rose Gold Shimmer", price: "₹499" },
+      { title: "Nails Extensions Gel Polish", tag: "Long-Lasting Gloss", price: "₹1,699" },
+      { title: "Hand Painting Nail Art", tag: "Intricate Artist Work", price: "₹599" },
+      { title: "Chrome Nails Arts", tag: "Mirror & Pearl Shine", price: "₹699" },
+      { title: "3D & Stone Swarovski Art", tag: "Luxury Bridal Special", price: "₹699" },
+      { title: "Gel Polish Nail Art", tag: "Hand + Feet Combo", price: "₹999" }
+    ];
 
-      <div class="art-card" onclick="openModal(this.querySelector('img').src, 'Chrome Nails Arts', '₹699')">
-        <span class="price-badge">₹699</span>
+    async function loadImages() {
+      const gallery = document.getElementById("dy
