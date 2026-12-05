@@ -3,58 +3,61 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anam Nails Arts | Luxury Nail Studio in East Delhi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>Anam Nail Art & Salon | Elegance at Your Fingertips</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #0d080a;
-      --bg-card: #180f13;
-      --rose-gold: #e5b299;
-      --blush: #f7cad0;
-      --gold: #d4af37;
-      --text-light: #fdf8f9;
-      --text-muted: #c4b0b6;
+      --bg-deep: #1e0e14;
+      --bg-rose: #3b1925;
+      --rose-gold: #f3c1ab;
+      --rose-light: #ffe0d2;
+      --crimson-accent: #8e2443;
+      --card-glass: rgba(46, 20, 29, 0.78);
+      --text-white: #fff8f9;
+      --text-soft: #f0d5de;
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-light);
+      background: linear-gradient(135deg, #1b0b11 0%, #3d1926 50%, #240f17 100%);
+      background-attachment: fixed;
+      color: var(--text-white);
       overflow-x: hidden;
     }
 
     h1, h2, h3, .serif { font-family: 'Cormorant Garamond', serif; }
 
-    /* Floating Sparkle & Glow Orbs */
-    .glow-orb {
+    /* Animated Rose Gold Glow Orbs */
+    .rose-orb {
       position: fixed;
-      width: 420px; height: 420px;
+      width: 520px; height: 520px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(229,178,153,0.16) 0%, rgba(13,8,10,0) 70%);
+      background: radial-gradient(circle, rgba(243, 193, 171, 0.25) 0%, rgba(30, 14, 20, 0) 70%);
       pointer-events: none;
       z-index: 0;
       animation: floatOrb 9s ease-in-out infinite alternate;
     }
-    .orb-1 { top: -120px; left: -120px; }
-    .orb-2 { bottom: -120px; right: -120px; animation-delay: 4s; }
+    .o1 { top: -140px; left: -120px; }
+    .o2 { bottom: -140px; right: -120px; animation-delay: 4.5s; }
 
     @keyframes floatOrb {
       0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(70px, 50px) scale(1.25); }
+      100% { transform: translate(65px, 45px) scale(1.25); }
     }
 
     /* Header & Animated Logo */
     header {
       position: fixed;
       top: 0; width: 100%;
-      padding: 16px 6%;
+      padding: 14px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(13, 8, 10, 0.85);
+      background: rgba(27, 11, 17, 0.88);
       backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(229, 178, 153, 0.16);
+      border-bottom: 1px solid rgba(243, 193, 171, 0.28);
       z-index: 1000;
     }
 
@@ -67,20 +70,20 @@
 
     .logo-ring {
       position: relative;
-      width: 46px; height: 46px;
+      width: 48px; height: 48px;
       border-radius: 50%;
       display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle, #26161d, #120a0d);
-      box-shadow: 0 0 18px rgba(229, 178, 153, 0.35);
+      background: radial-gradient(circle, #4f2131, #210d14);
+      box-shadow: 0 0 22px rgba(243, 193, 171, 0.45);
     }
 
     .logo-ring::before {
       content: "";
       position: absolute;
-      inset: -2px;
+      inset: -2.5px;
       border-radius: 50%;
-      background: conic-gradient(from 0deg, #e5b299, #d4af37, #f7cad0, transparent, #e5b299);
-      animation: spinBorder 4s linear infinite;
+      background: conic-gradient(from 0deg, #f3c1ab, #ffffff, #c87a8c, transparent, #f3c1ab);
+      animation: spinBorder 3.5s linear infinite;
       z-index: -1;
     }
 
@@ -90,20 +93,19 @@
 
     .logo-letter {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 25px;
-      font-weight: 700;
-      color: var(--rose-gold);
+      font-size: 26px; font-weight: 700;
+      color: var(--rose-light);
     }
 
     .logo-title {
       font-size: 25px;
       font-weight: 700;
-      letter-spacing: 1px;
-      background: linear-gradient(90deg, #f7cad0, #e5b299, #ffffff, #e5b299);
+      letter-spacing: 0.8px;
+      background: linear-gradient(90deg, #ffe0d2, #f3c1ab, #ffffff, #f3c1ab);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shimmerText 3.5s linear infinite;
+      animation: shimmerText 3s linear infinite;
     }
 
     @keyframes shimmerText {
@@ -111,30 +113,32 @@
     }
 
     nav a {
-      color: var(--text-light);
+      color: var(--text-white);
       text-decoration: none;
-      margin-left: 26px;
+      margin-left: 24px;
       font-size: 14px;
+      font-weight: 500;
       transition: color 0.3s;
     }
     nav a:hover { color: var(--rose-gold); }
 
-    .btn-gold {
-      background: linear-gradient(135deg, #e5b299, #d49a89);
-      color: #140b0e;
+    .btn-rose {
+      background: linear-gradient(135deg, #f6cbb7, #d99182);
+      color: #210c13;
       padding: 11px 24px;
       border-radius: 30px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 14px;
       text-decoration: none;
       display: inline-block;
       border: none;
       cursor: pointer;
+      box-shadow: 0 8px 22px rgba(243, 193, 171, 0.28);
       transition: transform 0.3s, box-shadow 0.3s;
     }
-    .btn-gold:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(229, 178, 153, 0.35);
+    .btn-rose:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 30px rgba(243, 193, 171, 0.48);
     }
 
     /* Hero Section */
@@ -142,36 +146,50 @@
       min-height: 100vh;
       padding: 130px 6% 70px;
       display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
+      grid-template-columns: 1.15fr 0.85fr;
       align-items: center;
       gap: 45px;
       position: relative;
       z-index: 1;
     }
 
-    .rating-pill {
+    .tagline-pill {
       display: inline-block;
-      padding: 7px 16px;
-      border-radius: 20px;
-      background: rgba(229, 178, 153, 0.12);
-      border: 1px solid rgba(229, 178, 153, 0.3);
-      color: var(--rose-gold);
+      padding: 7px 18px;
+      border-radius: 25px;
+      background: rgba(243, 193, 171, 0.16);
+      border: 1px solid rgba(243, 193, 171, 0.42);
+      color: var(--rose-light);
       font-size: 13px;
       margin-bottom: 18px;
     }
 
     .hero h1 {
-      font-size: clamp(44px, 5vw, 70px);
+      font-size: clamp(44px, 5.2vw, 72px);
       line-height: 1.06;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-    .hero h1 span { font-style: italic; color: var(--rose-gold); }
+
+    .animated-word {
+      display: inline-block;
+      font-style: italic;
+      background: linear-gradient(90deg, #ffe0d2, #ffffff, #e89e8c);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 3s linear infinite, wordPop 0.6s ease;
+    }
+
+    @keyframes wordPop {
+      0% { opacity: 0; transform: translateY(15px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
 
     .hero p {
-      color: var(--text-muted);
+      color: var(--text-soft);
       font-size: 16px;
       line-height: 1.7;
-      max-width: 520px;
+      max-width: 530px;
       margin-bottom: 28px;
     }
 
@@ -180,118 +198,151 @@
       padding: 11px 24px;
       border-radius: 30px;
       border: 1px solid var(--rose-gold);
-      color: var(--rose-gold);
+      color: var(--rose-light);
       text-decoration: none;
       font-size: 14px;
+      font-weight: 500;
       transition: 0.3s;
     }
-    .btn-outline:hover { background: rgba(229, 178, 153, 0.12); }
+    .btn-outline:hover { background: rgba(243, 193, 171, 0.18); }
 
     .hero-card {
       position: relative;
-      border-radius: 26px;
+      border-radius: 28px;
       overflow: hidden;
-      border: 1px solid rgba(229, 178, 153, 0.35);
-      box-shadow: 0 25px 60px rgba(0,0,0,0.65);
-      animation: floatHero 5s ease-in-out infinite alternate;
+      border: 2px solid rgba(243, 193, 171, 0.48);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+      animation: floatHero 4.5s ease-in-out infinite alternate;
     }
     @keyframes floatHero {
       0% { transform: translateY(0px); }
-      100% { transform: translateY(-15px); }
+      100% { transform: translateY(-16px); }
     }
     .hero-card img {
       width: 100%; height: 490px;
       object-fit: cover; display: block;
     }
 
-    /* Marquee Offer Banner */
-    .offer-bar {
-      background: linear-gradient(90deg, #28151d, #3f202c, #28151d);
-      border-top: 1px solid rgba(229,178,153,0.2);
-      border-bottom: 1px solid rgba(229,178,153,0.2);
-      padding: 15px 6%;
+    /* Trust Strip */
+    .trust-strip {
+      background: linear-gradient(90deg, #4b1d2c, #6e2940, #4b1d2c);
+      border-top: 1px solid rgba(243,193,171,0.35);
+      border-bottom: 1px solid rgba(243,193,171,0.35);
+      padding: 18px 6%;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 15px;
       text-align: center;
-      color: var(--blush);
-      font-size: 15px;
+      color: var(--rose-light);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 1;
     }
 
-    section { padding: 85px 6%; position: relative; z-index: 1; }
+    section { padding: 80px 6%; position: relative; z-index: 1; }
     .sec-head { text-align: center; margin-bottom: 45px; }
-    .sec-head h2 { font-size: 44px; }
-    .sec-head h2 span { color: var(--rose-gold); font-style: italic; }
-    .sec-head p { color: var(--text-muted); margin-top: 8px; }
-
-    /* Services */
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 22px;
+    .sec-head h2 {
+      font-size: 46px;
+      background: linear-gradient(90deg, #ffffff, #f3c1ab, #ffffff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmerText 4.5s linear infinite;
     }
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(229, 178, 153, 0.15);
+    .sec-head p { color: var(--text-soft); margin-top: 8px; }
+
+    /* Complete Rate List */
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+    .rate-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 193, 171, 0.3);
+      border-radius: 24px;
       padding: 28px;
-      border-radius: 20px;
       transition: transform 0.35s, border-color 0.35s, box-shadow 0.35s;
     }
-    .service-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--rose-gold);
-      box-shadow: 0 15px 35px rgba(229,178,153,0.12);
+    .rate-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--rose-light);
+      box-shadow: 0 16px 36px rgba(243, 193, 171, 0.16);
     }
-    .service-card h3 { font-size: 24px; color: var(--rose-gold); margin-bottom: 10px; }
-    .service-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
-
-    /* Filter Buttons for Trending Nail Art */
-    .filter-tabs {
+    .rate-card h3 {
+      font-size: 26px;
+      color: var(--rose-gold);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(243, 193, 171, 0.22);
+    }
+    .rate-item {
       display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 35px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px dashed rgba(243, 193, 171, 0.18);
+      font-size: 14px;
+      gap: 10px;
     }
-    .tab-btn {
-      padding: 9px 20px;
-      border-radius: 25px;
-      border: 1px solid rgba(229, 178, 153, 0.3);
-      background: transparent;
-      color: var(--text-light);
-      cursor: pointer;
-      font-size: 13px;
-      transition: 0.3s;
-    }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--rose-gold);
-      color: #140b0e;
-      font-weight: 600;
+    .rate-item:last-child { border-bottom: none; }
+    .rate-price {
+      font-weight: 700;
+      color: var(--rose-light);
+      background: rgba(142, 36, 67, 0.55);
+      border: 1px solid rgba(243, 193, 171, 0.35);
+      padding: 4px 13px;
+      border-radius: 14px;
+      white-space: nowrap;
     }
 
-    /* Gallery */
+    /* Gallery with Price Badges */
     .gallery-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 24px;
     }
     .art-card {
       position: relative;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      height: 350px;
-      border: 1px solid rgba(229, 178, 153, 0.2);
+      height: 380px;
+      border: 1.5px solid rgba(243, 193, 171, 0.35);
       cursor: pointer;
-      transition: opacity 0.4s ease, transform 0.4s ease;
+      transition: transform 0.35s, box-shadow 0.35s;
     }
-    .art-card.hide { display: none; }
+    .art-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px rgba(243, 193, 171, 0.22);
+    }
     .art-card img {
       width: 100%; height: 100%;
       object-fit: cover;
       transition: transform 0.6s ease;
     }
-    .art-card:hover img { transform: scale(1.1); }
+    .art-card:hover img { transform: scale(1.08); }
+
+    .price-badge {
+      position: absolute;
+      top: 16px; right: 16px;
+      background: linear-gradient(135deg, #f6cbb7, #d99182);
+      color: #210c13;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      z-index: 2;
+    }
+
     .art-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(to top, rgba(13,8,10,0.92) 10%, transparent 65%);
+      background: linear-gradient(to top, rgba(27,11,17,0.95) 12%, transparent 62%);
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -304,14 +355,15 @@
       color: var(--rose-gold);
       margin-bottom: 4px;
     }
-    .art-overlay h3 { font-size: 24px; }
+    .art-overlay h3 { font-size: 24px; margin-bottom: 4px; }
+    .art-sub { font-size: 13px; color: var(--text-soft); }
 
     /* Lightbox Modal */
     .modal {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.88);
+      background: rgba(18, 8, 12, 0.92);
       z-index: 2000;
       align-items: center;
       justify-content: center;
@@ -319,23 +371,25 @@
     }
     .modal.open { display: flex; }
     .modal-content {
-      max-width: 480px;
+      max-width: 460px;
       width: 100%;
-      background: var(--bg-card);
-      border-radius: 20px;
+      background: #2b141c;
+      border-radius: 22px;
       overflow: hidden;
-      border: 1px solid var(--rose-gold);
+      border: 1.5px solid var(--rose-gold);
       text-align: center;
-      padding-bottom: 20px;
+      padding-bottom: 22px;
     }
-    .modal-content img { width: 100%; height: 360px; object-fit: cover; }
-    .modal-content h3 { font-size: 28px; margin: 14px 0 8px; color: var(--rose-gold); }
+    .modal-content img { width: 100%; height: 380px; object-fit: cover; }
+    .modal-content h3 { font-size: 28px; margin: 14px 0 6px; color: var(--rose-light); }
+    .modal-content p { color: var(--rose-gold); font-weight: 700; margin-bottom: 14px; }
 
     /* Booking Box */
     .booking-box {
-      background: linear-gradient(145deg, #1f1318, #140c10);
-      border: 1px solid rgba(229, 178, 153, 0.25);
-      border-radius: 24px;
+      background: var(--card-glass);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(243, 193, 171, 0.35);
+      border-radius: 26px;
       padding: 45px;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -347,8 +401,8 @@
       padding: 13px 16px;
       margin-bottom: 14px;
       border-radius: 12px;
-      border: 1px solid rgba(229, 178, 153, 0.25);
-      background: #0d080a;
+      border: 1px solid rgba(243, 193, 171, 0.35);
+      background: rgba(24, 11, 15, 0.88);
       color: #fff;
       font-family: inherit;
     }
@@ -366,9 +420,9 @@
 
     footer {
       text-align: center;
-      padding: 30px 6%;
-      border-top: 1px solid rgba(229, 178, 153, 0.15);
-      color: var(--text-muted);
+      padding: 32px 6%;
+      border-top: 1px solid rgba(243, 193, 171, 0.22);
+      color: var(--text-soft);
       font-size: 14px;
     }
 
@@ -380,113 +434,93 @@
 </head>
 <body>
 
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
+  <div class="rose-orb o1"></div>
+  <div class="rose-orb o2"></div>
 
   <!-- Header -->
   <header>
     <a href="#" class="logo-wrap">
       <div class="logo-ring"><span class="logo-letter">A</span></div>
-      <span class="logo-title serif">Anam Nails Arts</span>
+      <span class="logo-title serif">Anam Nail Art & Salon</span>
     </a>
     <nav>
-      <a href="#services">Services</a>
-      <a href="#trending">Trending Designs</a>
+      <a href="#rates">Rate List</a>
+      <a href="#gallery">Designs & Rates</a>
       <a href="#book">Book Appointment</a>
     </nav>
-    <a href="#book" class="btn-gold">Book Now</a>
+    <a href="tel:+919540709560" class="btn-rose">📞 9540709560</a>
   </header>
 
   <!-- Hero Section -->
   <section class="hero">
     <div>
-      <div class="rating-pill">★ 5.0 Rated Luxury Nail Studio • East Delhi</div>
-      <h1>Beauty at Your <span>Fingertips</span></h1>
-      <p>Women-owned nail studio in Gandhi Nagar, Delhi. Known for trendy nail extensions, bridal nail art, chrome finishes, and hygienic luxury care.</p>
+      <div class="tagline-pill">👑 Elegance at Your Fingertips • East Delhi</div>
+      <h1>Trending <span id="dynamicText" class="animated-word">Acrylic Extensions</span> & Luxury Nail Art</h1>
+      <p>Beautiful Nails, Confident You! Visit Anam Nail Art & Salon in Gandhi Nagar, Delhi for hygienic, trendy & custom bridal nail artistry.</p>
       <div class="hero-btns">
-        <a href="#book" class="btn-gold">Book Appointment</a>
-        <a href="#trending" class="btn-outline">Explore Trending Art</a>
+        <a href="#rates" class="btn-rose">Full Rate List</a>
+        <a href="#gallery" class="btn-outline">Designs with Price</a>
       </div>
     </div>
     <div class="hero-card">
-      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" alt="Luxury Nail Art">
+      <img id="heroImg" src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=80" alt="Anam Nail Art Signature Work">
     </div>
   </section>
 
-  <!-- Offer Strip -->
-  <div class="offer-bar">
-    ✨ <strong>SPECIAL STUDIO OFFER:</strong> Flat 20% OFF on Nail Extensions • Buy 2 Get 1 Free on Gel Polish • Free Nail Care Kit on Bridal Bookings!
+  <!-- Trust Strip -->
+  <div class="trust-strip">
+    <span>💎 PREMIUM QUALITY</span>
+    <span>👑 HYGIENIC TOOLS</span>
+    <span>❤️ TRENDY DESIGNS</span>
+    <span>📅 APPOINTMENT PREFERRED</span>
   </div>
 
-  <!-- Services -->
-  <section id="services" class="reveal">
+  <!-- Complete Rate List -->
+  <section id="rates" class="reveal">
     <div class="sec-head">
-      <h2>Our Signature <span>Services</span></h2>
-      <p>Precision artistry with premium, skin-safe products</p>
+      <h2>Nail Art & Salon Rate List</h2>
+      <p>Beautiful Nails, Confident You! • Transparent Studio Pricing</p>
     </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <h3>Acrylic & Gel Extensions</h3>
-        <p>Long-lasting, lightweight natural-looking extensions customized to your preferred length and shape.</p>
+
+    <div class="rate-grid">
+      <div class="rate-card">
+        <h3>Care & Extensions</h3>
+        <div class="rate-item"><span>Nail Cut & Shape</span><span class="rate-price">₹150</span></div>
+        <div class="rate-item"><span>Nail Buff & Shine</span><span class="rate-price">₹200</span></div>
+        <div class="rate-item"><span>Nail Extension Removal</span><span class="rate-price">₹299</span></div>
+        <div class="rate-item"><span>Nail Polish (Regular)</span><span class="rate-price">₹300</span></div>
+        <div class="rate-item"><span>Acrylic Extensions Nails</span><span class="rate-price">₹999</span></div>
       </div>
-      <div class="service-card">
-        <h3>Bridal Nail Art</h3>
-        <p>Intricate 3D floral, stone, and gold-foil designs tailored to match your wedding outfit.</p>
+
+      <div class="rate-card">
+        <h3>Trending Nail Arts</h3>
+        <div class="rate-item"><span>Glitter Nail Art</span><span class="rate-price">₹499</span></div>
+        <div class="rate-item"><span>Nail Art with French</span><span class="rate-price">₹599</span></div>
+        <div class="rate-item"><span>Hand Painting Nail Art</span><span class="rate-price">₹599</span></div>
+        <div class="rate-item"><span>3D Nail Art</span><span class="rate-price">₹699</span></div>
+        <div class="rate-item"><span>Stone Swarovski Work Nail Art</span><span class="rate-price">₹699</span></div>
       </div>
-      <div class="service-card">
-        <h3>Chrome & Cat-Eye</h3>
-        <p>Viral mirror-shine chrome, glazed donut finish, and magnetic 3D cat-eye gel effects.</p>
-      </div>
-      <div class="service-card">
-        <h3>French & Nail Spa</h3>
-        <p>Classic micro-French tips, nail repair, cuticle care, and relaxing manicure treatments.</p>
+
+      <div class="rate-card">
+        <h3>Chrome, Gel & Bridal</h3>
+        <div class="rate-item"><span>Chrome Nails Arts</span><span class="rate-price">₹699</span></div>
+        <div class="rate-item"><span>Cat Eye Nails Arts</span><span class="rate-price">₹699</span></div>
+        <div class="rate-item"><span>Gel Polish (Hand + Feet) Nail Art</span><span class="rate-price">₹999</span></div>
+        <div class="rate-item"><span>Nails Extensions Gel Polish</span><span class="rate-price">₹1,699</span></div>
+        <div class="rate-item"><span>Bridal Nails Package (Extension + Art + Gel)</span><span class="rate-price">₹2,499</span></div>
       </div>
     </div>
   </section>
 
-  <!-- Trending Nail Arts -->
-  <section id="trending" class="reveal">
+  <!-- Gallery with Price on Every Image -->
+  <section id="gallery" class="reveal">
     <div class="sec-head">
-      <h2>Trending <span>Nail Arts</span></h2>
-      <p>Click any design to preview or book the exact look</p>
+      <h2>Designs & Rates Gallery</h2>
+      <p>Click any photo to zoom & book the exact design on WhatsApp</p>
     </div>
 
-    <div class="filter-tabs">
-      <button class="tab-btn active" onclick="filterArt('all', this)">All Designs</button>
-      <button class="tab-btn" onclick="filterArt('chrome', this)">Chrome & Glazed</button>
-      <button class="tab-btn" onclick="filterArt('bridal', this)">Bridal Special</button>
-      <button class="tab-btn" onclick="filterArt('extensions', this)">Extensions & 3D</button>
-    </div>
-
-    <div class="gallery-grid">
-      <div class="art-card" data-cat="chrome" onclick="openModal(this)">
-        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=80" alt="Glazed Rose Chrome">
-        <div class="art-overlay">
-          <span class="art-tag">Viral Trend</span>
-          <h3>Glazed Rose Chrome</h3>
-        </div>
-      </div>
-      <div class="art-card" data-cat="bridal" onclick="openModal(this)">
-        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=700&q=80" alt="Royal Gold & Pearl Art">
-        <div class="art-overlay">
-          <span class="art-tag">Bridal Special</span>
-          <h3>Royal Gold & Pearl Art</h3>
-        </div>
-      </div>
-      <div class="art-card" data-cat="extensions" onclick="openModal(this)">
-        <img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=700&q=80" alt="Blush French Ombre">
-        <div class="art-overlay">
-          <span class="art-tag">Best Seller</span>
-          <h3>Blush French Ombre</h3>
-        </div>
-      </div>
-      <div class="art-card" data-cat="extensions" onclick="openModal(this)">
-        <img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=700&q=80" alt="3D Floral Pastel">
-        <div class="art-overlay">
-          <span class="art-tag">Party Glam</span>
-          <h3>3D Floral Pastel Extensions</h3>
-        </div>
-      </div>
+    <div class="gallery-grid" id="dynamicGallery">
+      <!-- Auto-loaded from your uploaded GitHub images -->
     </div>
   </section>
 
@@ -495,7 +529,8 @@
     <div class="modal-content">
       <img id="modalImg" src="" alt="Preview">
       <h3 id="modalTitle" class="serif"></h3>
-      <a href="#book" class="btn-gold" onclick="document.getElementById('artModal').classList.remove('open')">Book This Design</a>
+      <p id="modalPrice"></p>
+      <a href="#book" class="btn-rose" onclick="document.getElementById('artModal').classList.remove('open')">Book This Design</a>
     </div>
   </div>
 
@@ -503,8 +538,9 @@
   <section id="book" class="reveal">
     <div class="booking-box">
       <div>
-        <h2 style="font-size: 38px; margin-bottom: 12px;">Visit Our <span style="color: var(--rose-gold); font-style: italic;">Studio</span></h2>
-        <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 18px;">
+        <h2 style="font-size: 38px; margin-bottom: 12px; color: var(--rose-light);">Book Your Appointment</h2>
+        <p style="color: var(--text-soft); line-height: 1.75; margin-bottom: 18px;">
+          📞 <strong>Call / WhatsApp:</strong> <a href="tel:+919540709560" style="color: var(--rose-gold); text-decoration: none;">+91 95407 09560</a><br>
           📍 <strong>Address:</strong> T4 House, Azad Nagar Metro Rd, Near Mother Dairy, Kailash Nagar, Gandhi Nagar, Seelampur, East Delhi<br>
           ⏰ <strong>Timings:</strong> 11:00 AM – 8:30 PM (All Days)
         </p>
@@ -513,67 +549,48 @@
       <form class="booking-form" onsubmit="sendWhatsApp(event)">
         <input type="text" id="custName" placeholder="Your Name" required>
         <select id="serviceSelect">
-          <option value="Acrylic / Gel Nail Extensions">Acrylic / Gel Nail Extensions</option>
-          <option value="Bridal Nail Art">Bridal Nail Art</option>
-          <option value="Chrome / Cat-Eye Nails">Chrome / Cat-Eye Nails</option>
-          <option value="Gel Polish / French Tips">Gel Polish / French Tips</option>
+          <option value="Bridal Nails Package (₹2,499)">Bridal Nails Package — ₹2,499</option>
+          <option value="Nails Extensions Gel Polish (₹1,699)">Nails Extensions Gel Polish — ₹1,699</option>
+          <option value="Acrylic Extensions Nails (₹999)">Acrylic Extensions Nails — ₹999</option>
+          <option value="Gel Polish Hand + Feet Nail Art (₹999)">Gel Polish (Hand + Feet) Nail Art — ₹999</option>
+          <option value="Chrome Nails Arts (₹699)">Chrome Nails Arts — ₹699</option>
+          <option value="Cat Eye Nails Arts (₹699)">Cat Eye Nails Arts — ₹699</option>
+          <option value="3D Nail Art (₹699)">3D Nail Art — ₹699</option>
+          <option value="Stone Swarovski Work Nail Art (₹699)">Stone Swarovski Work Nail Art — ₹699</option>
+          <option value="Nail Art with French (₹599)">Nail Art with French — ₹599</option>
+          <option value="Hand Painting Nail Art (₹599)">Hand Painting Nail Art — ₹599</option>
+          <option value="Glitter Nail Art (₹499)">Glitter Nail Art — ₹499</option>
+          <option value="Nail Polish Regular (₹300)">Nail Polish (Regular) — ₹300</option>
+          <option value="Nail Extension Removal (₹299)">Nail Extension Removal — ₹299</option>
+          <option value="Nail Buff & Shine (₹200)">Nail Buff & Shine — ₹200</option>
+          <option value="Nail Cut & Shape (₹150)">Nail Cut & Shape — ₹150</option>
         </select>
         <input type="date" id="bookDate" required>
-        <button type="submit" class="btn-gold" style="width: 100%;">Confirm Booking on WhatsApp</button>
+        <button type="submit" class="btn-rose" style="width: 100%;">Confirm Booking on WhatsApp</button>
       </form>
     </div>
   </section>
 
   <footer>
-    © 2026 Anam Nails Arts • Gandhi Nagar, East Delhi • Beauty at Your Fingertips
+    © 2026 Anam Nail Art & Salon • Elegance at Your Fingertips • Gandhi Nagar, East Delhi
   </footer>
 
   <script>
+    // Animated Hero Text
+    const words = ["Acrylic Extensions", "Bridal Nail Art", "Cat-Eye & Chrome", "French & Bow Art"];
+    let wordIndex = 0;
+    const textEl = document.getElementById("dynamicText");
+
+    setInterval(() => {
+      wordIndex = (wordIndex + 1) % words.length;
+      textEl.style.animation = "none";
+      void textEl.offsetWidth;
+      textEl.textContent = words[wordIndex];
+      textEl.style.animation = "shimmerText 3s linear infinite, wordPop 0.6s ease";
+    }, 2600);
+
     // Scroll Reveal Animation
     const reveals = document.querySelectorAll('.reveal');
     window.addEventListener('scroll', () => {
       reveals.forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight - 80) {
-          el.classList.add('active');
-        }
-      });
-    });
-
-    // Category Filter for Trending Nail Arts
-    function filterArt(category, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.art-card').forEach(card => {
-        if (category === 'all' || card.dataset.cat === category) {
-          card.classList.remove('hide');
-        } else {
-          card.classList.add('hide');
-        }
-      });
-    }
-
-    // Lightbox Image Preview
-    function openModal(card) {
-      document.getElementById('modalImg').src = card.querySelector('img').src;
-      document.getElementById('modalTitle').innerText = card.querySelector('h3').innerText;
-      document.getElementById('artModal').classList.add('open');
-    }
-    function closeModal(e) {
-      if (e.target.id === 'artModal') {
-        document.getElementById('artModal').classList.remove('open');
-      }
-    }
-
-    // WhatsApp Booking (Replace 919999999999 with your real WhatsApp number)
-    function sendWhatsApp(e) {
-      e.preventDefault();
-      const name = document.getElementById('custName').value;
-      const service = document.getElementById('serviceSelect').value;
-      const date = document.getElementById('bookDate').value;
-      const phone = "919999999999";
-      const msg = `Hello Anam Nails Arts! I want to book an appointment.%0A*Name:* ${name}%0A*Service:* ${service}%0A*Date:* ${date}`;
-      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
-    }
-  </script>
-</body>
-</html>
+        if (el.getBoundingClientRe
