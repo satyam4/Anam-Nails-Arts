@@ -131,7 +131,7 @@
       box-shadow: 0 12px 30px rgba(243, 193, 171, 0.55);
     }
 
-    /* Hero Section with Pure CSS Animated Words */
+    /* Hero Section */
     .hero {
       min-height: 100vh;
       padding: 130px 6% 70px;
@@ -202,11 +202,12 @@
     }
     .btn-outline:hover { background: rgba(243, 193, 171, 0.18); }
 
-    /* Hero Floating Image */
+    /* Auto-Changing 5-Second Hero Slideshow Card */
     .hero-card {
       position: relative;
       border-radius: 28px;
       overflow: hidden;
+      height: 500px;
       border: 2px solid rgba(243, 193, 171, 0.55);
       box-shadow: 0 25px 60px rgba(0,0,0,0.6), 0 0 30px rgba(243, 193, 171, 0.22);
       animation: floatHero 4s ease-in-out infinite alternate !important;
@@ -217,13 +218,42 @@
       100% { transform: translateY(-16px) rotate(1deg); }
     }
     .hero-card img {
-      width: 100%; height: 490px;
+      width: 100%; height: 100%;
       object-fit: cover; display: block;
-      animation: kenBurns 10s ease-in-out infinite alternate !important;
+      transition: opacity 0.65s ease, transform 5s ease;
     }
-    @keyframes kenBurns {
-      0% { transform: scale(1); }
-      100% { transform: scale(1.08); }
+    .hero-card img.fade-out {
+      opacity: 0.15;
+      transform: scale(1.06);
+    }
+    .hero-card img.zoom-in {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 20px 22px 16px;
+      background: linear-gradient(to top, rgba(22,7,13,0.94) 15%, transparent 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 3;
+    }
+    .hero-caption-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--rose-light);
+    }
+    .hero-caption-price {
+      background: linear-gradient(135deg, #f6cbb7, #d99182);
+      color: #210c13;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 13px;
+      border-radius: 20px;
     }
 
     /* Scrolling Marquee */
@@ -309,7 +339,7 @@
       white-space: nowrap;
     }
 
-    /* Animated Image Cards (Always Visible + Continuous Float + Shine Sweep) */
+    /* Animated Image Cards */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
@@ -337,7 +367,6 @@
       100% { transform: translateY(-8px); }
     }
 
-    /* Glass Shine Sweep */
     .art-card::after {
       content: "";
       position: absolute;
@@ -488,8 +517,14 @@
         <a href="#gallery" class="btn-outline">Explore All 17 Designs</a>
       </div>
     </div>
+
+    <!-- Auto-changing Hero Slideshow (Every 5 Seconds) -->
     <div class="hero-card">
-      <img src="anam1.jpeg" onerror="smartImgFallback(this, 1)" alt="Anam Nail Art Signature Work">
+      <img id="heroSlideImg" src="anam1.jpeg" class="zoom-in" onerror="smartImgFallback(this, 1)" alt="Anam Nail Art Signature Work">
+      <div class="hero-caption">
+        <span id="heroSlideTitle" class="hero-caption-title">Bridal Nails Package</span>
+        <span id="heroSlidePrice" class="hero-caption-price">₹2,499</span>
+      </div>
     </div>
   </section>
 
@@ -577,14 +612,4 @@
         <input type="text" id="custName" placeholder="Your Name" required>
         <select id="serviceSelect">
           <option value="Bridal Nails Package (₹2,499)">Bridal Nails Package — ₹2,499</option>
-          <option value="Nails Extensions Gel Polish (₹1,699)">Nails Extensions Gel Polish — ₹1,699</option>
-          <option value="Acrylic Extensions Nails (₹999)">Acrylic Extensions Nails — ₹999</option>
-          <option value="Gel Polish Hand + Feet Nail Art (₹999)">Gel Polish (Hand + Feet) Nail Art — ₹999</option>
-          <option value="Chrome Nails Arts (₹699)">Chrome Nails Arts — ₹699</option>
-          <option value="Cat Eye Nails Arts (₹699)">Cat Eye Nails Arts — ₹699</option>
-          <option value="3D Nail Art (₹699)">3D Nail Art — ₹699</option>
-          <option value="Stone Swarovski Work Nail Art (₹699)">Stone Swarovski Work Nail Art — ₹699</option>
-          <option value="Nail Art with French (₹599)">Nail Art with French — ₹599</option>
-          <option value="Hand Painting Nail Art (₹599)">Hand Painting Nail Art — ₹599</option>
-          <option value="Glitter Nail Art (₹499)">Glitter Nail Art — ₹499</option>
-          <option value="Nail Polish
+          <
